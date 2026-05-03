@@ -3,7 +3,6 @@
 **Start here**
 - [Quickstart](Quickstart)
 - [Markdown editing](Markdown-editing)
-- [Canvas mode](Canvas-mode)
 - [Search and navigation](Search-and-navigation)
 - [Keyboard shortcuts](Keyboard-shortcuts)
 

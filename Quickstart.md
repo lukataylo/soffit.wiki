@@ -8,7 +8,7 @@ The 60-second tour.
 
 1. Grab `Soffit-<version>.dmg` from [Releases](https://github.com/lukataylo/soffit/releases/latest).
 2. Open the DMG → drag **Soffit** to **Applications**.
-3. First launch: right-click → **Open** → **Open** in the Gatekeeper dialog. Soffit's DMG is ad-hoc signed but not Apple-notarized, so macOS asks once. After that, double-click works.
+3. First launch: right-click → **Open** → **Open** in the Gatekeeper dialog.
 
 ### From source
 
@@ -26,8 +26,8 @@ Requires macOS 14+ and full Xcode (Command Line Tools doesn't ship XCTest).
 
 ## First launch
 
-1. Soffit asks you to pick a **workspace folder**. Pick anything — your Notes folder, a project repo, your Obsidian vault. No `.soffit/` dotfile gets created in your workspace.
-2. The folder opens as a **card grid**.
+1. Soffit asks you to pick a **workspace folder**. Pick anything — your Notes folder, a project repo, your Obsidian vault.
+2. The folder opens as a **card grid**. Each card shows a live excerpt.
 3. Soffit indexes every markdown file in the background. Search, wiki-links, tags, and the outline are ready in seconds.
 
 ## Open files
@@ -52,9 +52,11 @@ Requires macOS 14+ and full Xcode (Command Line Tools doesn't ship XCTest).
 - Drag tab onto a pane's tab strip to merge.
 - Drag the right edge of the sidebar to resize it.
 
-## Switch a folder to canvas
+## Multiple windows
 
-In the folder grid header, toggle **Grid → Canvas**. Drag files anywhere. Add sticky notes. Pinch to zoom. Layout persists per folder.
+`⌘N` opens a new window of the same workspace. Each window has its own pane tree, so you can have one window with your PRD + diagram and another with a quick-reference doc — they don't fight each other.
+
+The first window of the session is the **persistent** one — its layout is what gets saved to disk and restored on launch. New windows are ephemeral; closing one just goes away.
 
 ## Edit markdown
 
@@ -69,7 +71,7 @@ Four modes (toolbar pill above the pane):
 
 ## Daily notes
 
-`⌘⇧D` — opens (or creates) `daily/YYYY-MM-DD.md`. Optionally seeded from `.soffit/templates/daily.md` with `{{date}}` / `{{long_date}}` substituted.
+`⌘⇧D` — opens (or creates) `daily/YYYY-MM-DD.md`. Optionally seeded from `.soffit/templates/daily.md`.
 
 ## Snippets
 
@@ -77,19 +79,18 @@ Type `,date<space>` → today's date. Define your own in `~/.soffit/snippets.jso
 
 ## Sketch
 
-`File → New Sketch` or `+` menu in any tab strip. Drag to draw. Six colours, three brush widths, undo + clear.
+`File → New Sketch` or `+` menu in any tab strip. Drag to draw.
 
 ## Embedded terminal
 
-Sidebar → **New Terminal** drops you in a real shell rooted in your workspace. Run `claude`, `git`, `vim`, anything.
+Sidebar → **New Terminal** drops you in a real shell rooted in your workspace.
 
 ## Quit and reopen
 
-Everything comes back. Pane tree, tabs, modes, canvas item positions, sketch strokes. Terminals respawn fresh.
+Everything in the primary window comes back — pane tree, tabs, modes, sketch strokes. Terminals respawn fresh.
 
 ## Next
 
 - [Markdown editing](Markdown-editing) — every editing detail
 - [Search and navigation](Search-and-navigation) — index, wiki-links, backlinks, tags
-- [Canvas mode](Canvas-mode) — the spatial folder workflow
 - [Keyboard shortcuts](Keyboard-shortcuts) — every binding
