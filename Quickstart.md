@@ -8,8 +8,7 @@ The 60-second tour.
 
 1. Grab `Soffit-<version>.dmg` from [Releases](https://github.com/lukataylo/soffit/releases/latest).
 2. Open the DMG → drag **Soffit** to **Applications**.
-3. First launch: right-click → **Open** → **Open** in the Gatekeeper dialog.
-   The DMG is ad-hoc signed, not Apple-notarized, so macOS asks once. After that, double-click works normally.
+3. First launch: right-click → **Open** → **Open** in the Gatekeeper dialog. Soffit's DMG is ad-hoc signed but not Apple-notarized, so macOS asks once. After that, double-click works.
 
 ### From source
 
@@ -17,61 +16,80 @@ The 60-second tour.
 git clone https://github.com/lukataylo/soffit.git
 cd soffit
 ./scripts/vendor-mermaid.sh                                            # one-time
+./scripts/vendor-katex.sh                                              # one-time, for math
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build -c release
 ./scripts/build-app.sh release
 open build/Soffit.app
 ```
 
-Requires macOS 14+ and Xcode 15+ (full Xcode, not just Command Line Tools — XCTest doesn't ship with CLT).
+Requires macOS 14+ and full Xcode (Command Line Tools doesn't ship XCTest).
 
 ## First launch
 
-1. Soffit asks you to pick a **workspace folder**. Pick anything — your Notes folder, a project repo, your Obsidian vault, a fresh empty folder. No `.soffit/` dotfile gets created. Soffit just reads and writes the markdown files you already have.
-2. The folder opens as a **card grid**: one card per file, each showing a live excerpt.
-3. The sidebar shows folders, recent files, and a New Terminal shortcut.
+1. Soffit asks you to pick a **workspace folder**. Pick anything — your Notes folder, a project repo, your Obsidian vault. No `.soffit/` dotfile gets created in your workspace.
+2. The folder opens as a **card grid**.
+3. Soffit indexes every markdown file in the background. Search, wiki-links, tags, and the outline are ready in seconds.
 
 ## Open files
 
-- **Single click** a card → opens in a tab in the focused pane. **Preview mode** by default (rendered).
-- **Double click** → opens in **Split mode** (source + rendered side-by-side).
-- Or drag a file from the sidebar onto a pane.
+- **Single click** a card → opens in **Preview** (rendered).
+- **Double click** → opens in **Split** (source + rendered).
+- Or `⌘P` → type to fuzzy-find any file in the workspace.
+
+## Navigate
+
+- `⌘P` — quick palette (file/heading jump)
+- `⌘⇧F` — full-text search across the workspace
+- `⌘⌥F` — find / replace across the workspace
+- `[[Wiki-links]]` — type them, click them, navigate them
+- **Backlinks** side panel — see what links here
+- **Outline** side panel — heading TOC of the current file
 
 ## Tile your space
 
-Three ways to split:
-
-- **Drag a tab** over another pane. A 4-way compass appears. Drop on an arrow to split that pane on that side.
-- **Use the menu** — `⌘\` splits right, `⌘⇧\` splits down.
-- **Pane menu** — click `⋮` in the tab strip → Split Right / Split Down.
-
-To merge: drag a tab onto another pane's tab strip. It becomes a tab there.
-
-To close a pane: pane menu → Close Pane. Or close the last tab.
+- Drag any tab over another pane → 4-way compass picks the split side.
+- `⌘\` splits right, `⌘⇧\` splits down.
+- Drag tab onto a pane's tab strip to merge.
+- Drag the right edge of the sidebar to resize it.
 
 ## Switch a folder to canvas
 
-In the folder grid header, toggle **Grid → Canvas**. Now the folder is a freeform space. Drag files anywhere. Add sticky notes. Pinch to zoom. Two-finger drag to pan.
-
-Layout persists per folder. See [Canvas mode](Canvas-mode) for details.
+In the folder grid header, toggle **Grid → Canvas**. Drag files anywhere. Add sticky notes. Pinch to zoom. Layout persists per folder.
 
 ## Edit markdown
 
-Three modes via the toolbar pill above the pane:
+Four modes (toolbar pill above the pane):
 
 | Mode | What it shows |
 |---|---|
-| **Preview** | Real GFM render. Tables, code, lists, links, all formatted. |
-| **Source** | Raw markdown, monospace, paragraph-scoped highlighting. |
-| **Split** | Source on the left, rendered on the right. |
+| **Preview** | Real GFM render (tables, code, lists, links, wiki-links, frontmatter card) |
+| **Source** | Raw markdown, monospace, paragraph-scoped highlighting |
+| **Split** | Source on the left, rendered on the right |
+| **Math** | KaTeX-rendered preview for `$…$` and `$$…$$` |
 
-Autosave on a 500ms debounce. Tab close flushes any pending edit. See [Markdown editing](Markdown-editing) for the full toolbar reference.
+## Daily notes
 
-## Run a terminal
+`⌘⇧D` — opens (or creates) `daily/YYYY-MM-DD.md`. Optionally seeded from `.soffit/templates/daily.md` with `{{date}}` / `{{long_date}}` substituted.
 
-Sidebar → **New Terminal** spawns a real shell rooted in your workspace. Everything works: `claude`, `git`, `vim`, `npm run dev`, `tail -f`. The terminal is just another pane — drag it, split it, close it like any other.
+## Snippets
+
+Type `,date<space>` → today's date. Define your own in `~/.soffit/snippets.json`.
+
+## Sketch
+
+`File → New Sketch` or `+` menu in any tab strip. Drag to draw. Six colours, three brush widths, undo + clear.
+
+## Embedded terminal
+
+Sidebar → **New Terminal** drops you in a real shell rooted in your workspace. Run `claude`, `git`, `vim`, anything.
 
 ## Quit and reopen
 
-Everything comes back. Pane tree, tabs, modes, canvas item positions. Terminals respawn fresh — they don't survive a relaunch.
+Everything comes back. Pane tree, tabs, modes, canvas item positions, sketch strokes. Terminals respawn fresh.
 
-Layout state lives at `~/Library/Application Support/Soffit/layout.json`. See [Persistence](Persistence).
+## Next
+
+- [Markdown editing](Markdown-editing) — every editing detail
+- [Search and navigation](Search-and-navigation) — index, wiki-links, backlinks, tags
+- [Canvas mode](Canvas-mode) — the spatial folder workflow
+- [Keyboard shortcuts](Keyboard-shortcuts) — every binding

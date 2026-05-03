@@ -9,8 +9,9 @@ Tile any folder. Edit. Preview. Sketch. All in one window.
 ## Start here
 
 - [Quickstart](Quickstart) — install, first launch, basic flows
+- [Markdown editing](Markdown-editing) — Preview, Source, Split, Math, the toolbar
 - [Canvas mode](Canvas-mode) — the freeform spatial folder mode
-- [Markdown editing](Markdown-editing) — Preview, Source, Split, the toolbar pill
+- [Search and navigation](Search-and-navigation) — quick palette, wiki-links, tags, outline, daily notes
 - [Keyboard shortcuts](Keyboard-shortcuts) — every binding + drag interaction
 
 ## Reference
